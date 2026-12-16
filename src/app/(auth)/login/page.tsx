@@ -46,7 +46,7 @@ export default function LoginPage() {
       <div className="w-full max-w-md space-y-6">
         {/* Brand Header */}
         <div className="text-center space-y-3">
-          <div className="inline-flex items-center justify-center gap-3 p-3 bg-navy-900 rounded-2xl border border-slate-800 shadow-xl">
+          <div className="inline-flex items-center justify-center gap-3 p-3 bg-navy-900 rounded-2xl border border-slate-200/80 shadow-soft">
             <div className="relative w-12 h-12 bg-white rounded-xl p-1 flex items-center justify-center">
               <Image
                 src="/images/company-logo.png"
@@ -68,49 +68,49 @@ export default function LoginPage() {
           </div>
 
           <div>
-            <h1 className="text-2xl font-black text-white tracking-tight">
+            <h1 className="text-2xl font-semibold text-ink tracking-tight">
               Lakdhanavi Power Plant EPC
             </h1>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="text-xs text-ink-muted mt-1">
               Construction Progress Monitoring & Engineering Document Management
             </p>
           </div>
         </div>
 
         {/* Login Card */}
-        <div className="bg-navy-900/90 p-8 rounded-3xl border border-slate-800 shadow-2xl space-y-5">
+        <div className="bg-navy-900/90 p-8 rounded-3xl border border-white/90 shadow-float space-y-5">
           {error && (
-            <div className="p-3 bg-red-950/40 border border-red-500/40 rounded-xl text-red-300 text-xs">
+            <div className="p-3 bg-red-50 border border-red-500/40 rounded-xl text-red-700 text-xs">
               {error}
             </div>
           )}
 
           <form onSubmit={handleLogin} className="space-y-4 text-xs">
             <div>
-              <label className="text-slate-300 font-medium block mb-1">Project Email Address</label>
+              <label className="text-ink-soft font-medium block mb-1">Project Email Address</label>
               <div className="relative">
-                <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Mail className="w-4 h-4 text-ink-muted absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@lakdhanavi.com"
-                  className="w-full pl-9 pr-3 py-2.5 bg-navy-950 border border-slate-700 rounded-xl text-white font-mono"
+                  className="w-full pl-9 pr-3 py-2.5 bg-navy-950 border border-slate-200 rounded-xl text-ink font-mono"
                   required
                 />
               </div>
             </div>
 
             <div>
-              <label className="text-slate-300 font-medium block mb-1">Secure Password</label>
+              <label className="text-ink-soft font-medium block mb-1">Secure Password</label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Lock className="w-4 h-4 text-ink-muted absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••••••"
-                  className="w-full pl-9 pr-3 py-2.5 bg-navy-950 border border-slate-700 rounded-xl text-white font-mono"
+                  className="w-full pl-9 pr-3 py-2.5 bg-navy-950 border border-slate-200 rounded-xl text-ink font-mono"
                   required
                 />
               </div>
@@ -119,57 +119,57 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 bg-brand-blue hover:bg-blue-600 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-2 shadow-lg shadow-blue-900/40 transition-all mt-2"
+              className="w-full py-3 bg-brand-blue hover:bg-brand-deep text-white font-semibold rounded-xl text-xs flex items-center justify-center gap-2 shadow-soft transition-all mt-2"
             >
               {loading ? "Authenticating..." : "Sign In to EPC Portal"} <ArrowRight className="w-4 h-4" />
             </button>
           </form>
 
           {/* Quick Demo Role Selector */}
-          <div className="pt-4 border-t border-slate-800/80 space-y-2">
-            <span className="text-[11px] font-semibold text-slate-400 block text-center uppercase tracking-wider">
+          <div className="pt-4 border-t border-slate-200/80 space-y-2">
+            <span className="text-[11px] font-semibold text-ink-muted block text-center uppercase tracking-wider">
               Quick Role Switch (Demo Mode)
             </span>
             <div className="grid grid-cols-2 gap-2 text-[11px]">
               <button
                 type="button"
                 onClick={() => handleQuickFill("project.manager@lakdhanavi.com")}
-                className="p-2 rounded-lg bg-navy-950 hover:bg-navy-800 text-slate-300 text-left border border-slate-800 transition-colors"
+                className="p-2 rounded-lg bg-navy-950 hover:bg-navy-800 text-ink-soft text-left border border-slate-200/80 transition-colors"
               >
-                <strong className="text-white block">Project Director</strong>
-                <span className="text-[10px] text-slate-500">Full Executive Access</span>
+                <strong className="text-ink block">Project Director</strong>
+                <span className="text-[10px] text-ink-muted">Full Executive Access</span>
               </button>
               <button
                 type="button"
                 onClick={() => handleQuickFill("civil.head@lakdhanavi.com")}
-                className="p-2 rounded-lg bg-navy-950 hover:bg-navy-800 text-slate-300 text-left border border-slate-800 transition-colors"
+                className="p-2 rounded-lg bg-navy-950 hover:bg-navy-800 text-ink-soft text-left border border-slate-200/80 transition-colors"
               >
-                <strong className="text-amber-400 block">Civil Head</strong>
-                <span className="text-[10px] text-slate-500">Civil Scope Lead</span>
+                <strong className="text-amber-600 block">Civil Head</strong>
+                <span className="text-[10px] text-ink-muted">Civil Scope Lead</span>
               </button>
               <button
                 type="button"
                 onClick={() => handleQuickFill("mech.head@lakdhanavi.com")}
-                className="p-2 rounded-lg bg-navy-950 hover:bg-navy-800 text-slate-300 text-left border border-slate-800 transition-colors"
+                className="p-2 rounded-lg bg-navy-950 hover:bg-navy-800 text-ink-soft text-left border border-slate-200/80 transition-colors"
               >
-                <strong className="text-cyan-400 block">Mechanical Head</strong>
-                <span className="text-[10px] text-slate-500">Equipment & Piping</span>
+                <strong className="text-cyan-600 block">Mechanical Head</strong>
+                <span className="text-[10px] text-ink-muted">Equipment & Piping</span>
               </button>
               <button
                 type="button"
                 onClick={() => handleQuickFill("elec.head@lakdhanavi.com")}
-                className="p-2 rounded-lg bg-navy-950 hover:bg-navy-800 text-slate-300 text-left border border-slate-800 transition-colors"
+                className="p-2 rounded-lg bg-navy-950 hover:bg-navy-800 text-ink-soft text-left border border-slate-200/80 transition-colors"
               >
-                <strong className="text-purple-400 block">Electrical Head</strong>
-                <span className="text-[10px] text-slate-500">Substation & HV</span>
+                <strong className="text-purple-600 block">Electrical Head</strong>
+                <span className="text-[10px] text-ink-muted">Substation & HV</span>
               </button>
             </div>
           </div>
         </div>
 
         {/* Security badge */}
-        <div className="flex items-center justify-center gap-1.5 text-xs text-slate-500">
-          <ShieldCheck className="w-4 h-4 text-emerald-400" />
+        <div className="flex items-center justify-center gap-1.5 text-xs text-ink-muted">
+          <ShieldCheck className="w-4 h-4 text-emerald-600" />
           <span>Role-Based Access Control • BCrypt Hashing • MongoDB Atlas</span>
         </div>
       </div>

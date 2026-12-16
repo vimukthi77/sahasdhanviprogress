@@ -112,12 +112,12 @@ export function InteractivePlotPlan({
 
   const getItemBadgeColor = (item: PlotPlanItem) => {
     if (item.status === "Completed" || item.overallProgress >= 100)
-      return "bg-emerald-500 border-emerald-300 text-white shadow-emerald-500/50";
+      return "bg-emerald-500 border-emerald-300 text-white ";
     if (item.status === "Delayed")
-      return "bg-red-500 border-red-300 text-white shadow-red-500/50 animate-pulse";
+      return "bg-red-500 border-red-300 text-white animate-pulse";
     if (item.overallProgress > 0)
-      return "bg-blue-600 border-blue-400 text-white shadow-blue-500/50";
-    return "bg-slate-600 border-slate-400 text-slate-200 shadow-slate-600/50";
+      return "bg-brand-blue border-blue-400 text-white ";
+    return "bg-slate-300 border-slate-400 text-ink-soft ";
   };
 
   const filteredItems = items.filter((it) => {
@@ -134,11 +134,11 @@ export function InteractivePlotPlan({
   const categories = ["All", ...Array.from(new Set(items.map((i) => i.category)))];
 
   return (
-    <div className="relative w-full h-[720px] bg-navy-950 rounded-2xl border border-slate-800 overflow-hidden shadow-2xl flex flex-col select-none">
+    <div className="relative w-full h-[720px] bg-navy-950 rounded-2xl border border-slate-200/80 overflow-hidden shadow-float flex flex-col select-none">
       {/* Top Bar Controls */}
-      <div className="h-14 px-4 bg-navy-900/90 border-b border-slate-800 flex items-center justify-between z-20 backdrop-blur-md">
+      <div className="h-14 px-4 bg-navy-900/90 border-b border-white/90 flex items-center justify-between z-20 backdrop-blur-md">
         <div className="flex items-center gap-3">
-          <span className="text-white font-bold text-sm flex items-center gap-2">
+          <span className="text-ink font-semibold text-sm flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-cyan-400" />
             Interactive Plot Plan (71 Items)
           </span>
@@ -148,7 +148,7 @@ export function InteractivePlotPlan({
             <select
               value={filterCategory}
               onChange={(e) => setFilterCategory(e.target.value)}
-              className="bg-navy-950 border border-slate-700 text-slate-300 text-xs rounded-lg px-2.5 py-1.5 focus:border-cyan-500 focus:outline-none"
+              className="bg-navy-950 border border-slate-200 text-ink-soft text-xs rounded-lg px-2.5 py-1.5 focus:border-cyan-500 focus:outline-none"
             >
               {categories.map((c) => (
                 <option key={c} value={c}>
@@ -160,7 +160,7 @@ export function InteractivePlotPlan({
             <select
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
-              className="bg-navy-950 border border-slate-700 text-slate-300 text-xs rounded-lg px-2.5 py-1.5 focus:border-cyan-500 focus:outline-none"
+              className="bg-navy-950 border border-slate-200 text-ink-soft text-xs rounded-lg px-2.5 py-1.5 focus:border-cyan-500 focus:outline-none"
             >
               <option value="All">All Statuses</option>
               <option value="Not Started">Not Started (Grey)</option>
@@ -176,7 +176,7 @@ export function InteractivePlotPlan({
           {isCalibrationMode && onSaveCalibration && (
             <button
               onClick={onSaveCalibration}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-lg shadow-emerald-900/30 mr-2"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-soft mr-2"
             >
               <Save className="w-3.5 h-3.5" />
               Save Coordinates
@@ -185,21 +185,21 @@ export function InteractivePlotPlan({
 
           <button
             onClick={handleZoomIn}
-            className="p-2 rounded-lg bg-navy-800 hover:bg-navy-700 text-slate-300 hover:text-white transition-colors"
+            className="p-2 rounded-lg bg-navy-800 hover:bg-navy-700 text-ink-soft hover:text-ink transition-colors"
             title="Zoom In"
           >
             <ZoomIn className="w-4 h-4" />
           </button>
           <button
             onClick={handleZoomOut}
-            className="p-2 rounded-lg bg-navy-800 hover:bg-navy-700 text-slate-300 hover:text-white transition-colors"
+            className="p-2 rounded-lg bg-navy-800 hover:bg-navy-700 text-ink-soft hover:text-ink transition-colors"
             title="Zoom Out"
           >
             <ZoomOut className="w-4 h-4" />
           </button>
           <button
             onClick={handleResetZoom}
-            className="p-2 rounded-lg bg-navy-800 hover:bg-navy-700 text-slate-300 hover:text-white transition-colors"
+            className="p-2 rounded-lg bg-navy-800 hover:bg-navy-700 text-ink-soft hover:text-ink transition-colors"
             title="Reset View"
           >
             <RefreshCw className="w-4 h-4" />
@@ -213,7 +213,7 @@ export function InteractivePlotPlan({
         onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
-        className="flex-1 relative overflow-hidden cursor-grab active:cursor-grabbing bg-slate-950 flex items-center justify-center"
+        className="flex-1 relative overflow-hidden cursor-grab active:cursor-grabbing bg-slate-100 flex items-center justify-center"
       >
         <div
           style={{
@@ -221,7 +221,7 @@ export function InteractivePlotPlan({
             transformOrigin: "center center",
             transition: isDragging ? "none" : "transform 0.15s ease-out",
           }}
-          className="relative max-w-none shadow-2xl"
+          className="relative max-w-none shadow-float"
         >
           {/* Base Plot Plan Image */}
           <div
@@ -240,7 +240,7 @@ export function InteractivePlotPlan({
 
             {/* Calibration Target Banner */}
             {isCalibrationMode && calibratingItemNumber && (
-              <div className="absolute top-4 left-4 z-30 bg-amber-500/90 text-navy-950 font-bold px-3 py-1.5 rounded-lg text-xs shadow-xl animate-bounce">
+              <div className="absolute top-4 left-4 z-30 bg-amber-500/90 text-ink font-semibold px-3 py-1.5 rounded-lg text-xs shadow-soft animate-bounce">
                 Click on the map to place Item #{calibratingItemNumber}!
               </div>
             )}
@@ -288,7 +288,7 @@ export function InteractivePlotPlan({
 
                   {/* Marker Pin */}
                   <div
-                    className={`relative w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-black border-2 shadow-lg transition-transform ${getItemBadgeColor(
+                    className={`relative w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-semibold border-2 shadow-soft transition-transform ${getItemBadgeColor(
                       item
                     )} ${isSelected || isHovered ? "scale-125 ring-2 ring-white z-30" : ""}`}
                   >
@@ -297,26 +297,26 @@ export function InteractivePlotPlan({
 
                   {/* Hover Tooltip Card */}
                   {isHovered && !isSelected && (
-                    <div className="absolute bottom-9 left-1/2 -translate-x-1/2 w-64 bg-navy-900/95 border border-slate-700 p-2.5 rounded-xl shadow-2xl z-40 text-left pointer-events-none backdrop-blur-md animate-in fade-in zoom-in-95">
-                      <div className="flex items-center justify-between text-xs font-bold text-white">
+                    <div className="absolute bottom-9 left-1/2 -translate-x-1/2 w-64 bg-navy-900/95 border border-white/90 p-2.5 rounded-xl shadow-float z-40 text-left pointer-events-none backdrop-blur-md animate-in fade-in zoom-in-95">
+                      <div className="flex items-center justify-between text-xs font-semibold text-ink">
                         <span>
                           #{item.itemNumberFormatted} {item.name}
                         </span>
-                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-blue-500/20 text-cyan-300 font-mono">
+                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-blue-500/20 text-cyan-700 font-mono">
                           {formatPercent(item.overallProgress)}
                         </span>
                       </div>
-                      <div className="mt-2 grid grid-cols-3 gap-1 text-[10px] text-slate-300">
+                      <div className="mt-2 grid grid-cols-3 gap-1 text-[10px] text-ink-soft">
                         <div className="bg-navy-950/80 p-1 rounded text-center">
-                          <div className="text-amber-400 font-semibold">Civil</div>
+                          <div className="text-amber-600 font-semibold">Civil</div>
                           <div>{formatPercent(item.civilProgress)}</div>
                         </div>
                         <div className="bg-navy-950/80 p-1 rounded text-center">
-                          <div className="text-cyan-400 font-semibold">Mech</div>
+                          <div className="text-cyan-600 font-semibold">Mech</div>
                           <div>{formatPercent(item.mechanicalProgress)}</div>
                         </div>
                         <div className="bg-navy-950/80 p-1 rounded text-center">
-                          <div className="text-purple-400 font-semibold">Elec</div>
+                          <div className="text-purple-600 font-semibold">Elec</div>
                           <div>{formatPercent(item.electricalProgress)}</div>
                         </div>
                       </div>
@@ -331,8 +331,8 @@ export function InteractivePlotPlan({
 
       {/* Calibration Quick Item Selector Drawer (Admin Mode) */}
       {isCalibrationMode && (
-        <div className="h-16 px-4 bg-navy-900 border-t border-slate-800 flex items-center gap-3 overflow-x-auto custom-scrollbar z-20">
-          <span className="text-xs text-amber-400 font-semibold uppercase tracking-wider shrink-0 flex items-center gap-1.5">
+        <div className="h-16 px-4 bg-navy-900 border-t border-slate-200/80 flex items-center gap-3 overflow-x-auto custom-scrollbar z-20">
+          <span className="text-xs text-amber-600 font-semibold uppercase tracking-wider shrink-0 flex items-center gap-1.5">
             <Move className="w-3.5 h-3.5" />
             Pick Item to Calibrate:
           </span>
@@ -341,10 +341,10 @@ export function InteractivePlotPlan({
               <button
                 key={it.itemNumber}
                 onClick={() => setCalibratingItemNumber(it.itemNumber)}
-                className={`px-2 py-1 rounded text-xs font-mono font-bold shrink-0 transition-colors ${
+                className={`px-2 py-1 rounded text-xs font-mono font-semibold shrink-0 transition-colors ${
                   calibratingItemNumber === it.itemNumber
-                    ? "bg-amber-400 text-navy-950 font-black shadow-lg"
-                    : "bg-navy-800 hover:bg-navy-700 text-slate-300 border border-slate-700"
+                    ? "bg-amber-400 text-ink font-semibold shadow-soft"
+                    : "bg-navy-800 hover:bg-navy-700 text-ink-soft border border-slate-200"
                 }`}
               >
                 #{it.itemNumberFormatted}
@@ -356,19 +356,19 @@ export function InteractivePlotPlan({
 
       {/* Selected Item Side Panel (Requirement 4.3) */}
       {selectedItem && (
-        <div className="absolute right-4 top-16 bottom-4 w-96 bg-navy-900/95 border border-slate-700 rounded-2xl shadow-2xl p-5 flex flex-col z-30 backdrop-blur-xl animate-in slide-in-from-right-10">
-          <div className="flex items-start justify-between pb-3 border-b border-slate-800">
+        <div className="absolute right-4 top-16 bottom-4 w-96 bg-navy-900/95 border border-white/90 rounded-[22px] shadow-float p-5 flex flex-col z-30 backdrop-blur-xl animate-in slide-in-from-right-10">
+          <div className="flex items-start justify-between pb-3 border-b border-slate-200/80">
             <div>
-              <span className="text-xs font-bold text-cyan-400 uppercase tracking-wider">
+              <span className="text-xs font-semibold text-cyan-600 uppercase tracking-wider">
                 Item #{selectedItem.itemNumberFormatted} • {selectedItem.category}
               </span>
-              <h3 className="text-base font-bold text-white leading-tight mt-0.5">
+              <h3 className="text-base font-semibold text-ink leading-tight mt-0.5">
                 {selectedItem.name}
               </h3>
             </div>
             <button
               onClick={() => setSelectedItem(null)}
-              className="text-slate-400 hover:text-white text-lg p-1"
+              className="text-ink-muted hover:text-ink text-lg p-1"
             >
               ×
             </button>
@@ -376,21 +376,21 @@ export function InteractivePlotPlan({
 
           <div className="flex-1 overflow-y-auto py-4 space-y-4 custom-scrollbar">
             {/* Overall Progress Meter */}
-            <div className="bg-navy-950/80 p-3.5 rounded-xl border border-slate-800">
+            <div className="bg-navy-950/80 p-3.5 rounded-xl border border-slate-200/80">
               <div className="flex justify-between items-center text-xs mb-1.5">
-                <span className="text-slate-400 font-medium">Overall Progress</span>
-                <span className="text-white font-mono font-bold text-sm">
+                <span className="text-ink-muted font-medium">Overall Progress</span>
+                <span className="text-ink font-mono font-semibold text-sm">
                   {formatPercent(selectedItem.overallProgress)}
                 </span>
               </div>
-              <div className="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+              <div className="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
                 <div
                   className="bg-gradient-to-r from-blue-500 to-cyan-400 h-full rounded-full transition-all duration-500"
                   style={{ width: `${selectedItem.overallProgress}%` }}
                 />
               </div>
               <div className="mt-2 flex items-center justify-between text-[11px]">
-                <span className="text-slate-400">Current Status:</span>
+                <span className="text-ink-muted">Current Status:</span>
                 <span className={`px-2 py-0.5 rounded font-semibold border ${getStatusColor(selectedItem.status)}`}>
                   {selectedItem.status}
                 </span>
@@ -399,17 +399,17 @@ export function InteractivePlotPlan({
 
             {/* Department Breakdown */}
             <div className="space-y-2">
-              <span className="text-xs font-semibold text-slate-300">Department Breakdown</span>
+              <span className="text-xs font-semibold text-ink-soft">Department Breakdown</span>
               <div className="space-y-2 text-xs">
                 {/* Civil */}
-                <div className="bg-navy-950/60 p-2.5 rounded-lg border border-slate-800/80">
+                <div className="bg-navy-950/60 p-2.5 rounded-lg border border-slate-200/80">
                   <div className="flex justify-between items-center mb-1">
-                    <span className="text-amber-400 font-semibold">Civil Construction</span>
-                    <span className="font-mono text-slate-200">
+                    <span className="text-amber-600 font-semibold">Civil Construction</span>
+                    <span className="font-mono text-ink-soft">
                       {formatPercent(selectedItem.civilProgress)}
                     </span>
                   </div>
-                  <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                  <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
                     <div
                       className="bg-amber-400 h-full rounded-full"
                       style={{ width: `${selectedItem.civilProgress}%` }}
@@ -418,14 +418,14 @@ export function InteractivePlotPlan({
                 </div>
 
                 {/* Mechanical */}
-                <div className="bg-navy-950/60 p-2.5 rounded-lg border border-slate-800/80">
+                <div className="bg-navy-950/60 p-2.5 rounded-lg border border-slate-200/80">
                   <div className="flex justify-between items-center mb-1">
-                    <span className="text-cyan-400 font-semibold">Mechanical Installation</span>
-                    <span className="font-mono text-slate-200">
+                    <span className="text-cyan-600 font-semibold">Mechanical Installation</span>
+                    <span className="font-mono text-ink-soft">
                       {formatPercent(selectedItem.mechanicalProgress)}
                     </span>
                   </div>
-                  <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                  <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
                     <div
                       className="bg-cyan-400 h-full rounded-full"
                       style={{ width: `${selectedItem.mechanicalProgress}%` }}
@@ -434,14 +434,14 @@ export function InteractivePlotPlan({
                 </div>
 
                 {/* Electrical */}
-                <div className="bg-navy-950/60 p-2.5 rounded-lg border border-slate-800/80">
+                <div className="bg-navy-950/60 p-2.5 rounded-lg border border-slate-200/80">
                   <div className="flex justify-between items-center mb-1">
-                    <span className="text-purple-400 font-semibold">Electrical & Cabling</span>
-                    <span className="font-mono text-slate-200">
+                    <span className="text-purple-600 font-semibold">Electrical & Cabling</span>
+                    <span className="font-mono text-ink-soft">
                       {formatPercent(selectedItem.electricalProgress)}
                     </span>
                   </div>
-                  <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                  <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
                     <div
                       className="bg-purple-400 h-full rounded-full"
                       style={{ width: `${selectedItem.electricalProgress}%` }}
@@ -452,30 +452,30 @@ export function InteractivePlotPlan({
             </div>
 
             {/* Responsible Persons */}
-            <div className="bg-navy-950/60 p-3 rounded-xl border border-slate-800">
-              <span className="text-xs font-semibold text-slate-300 block mb-2">
+            <div className="bg-navy-950/60 p-3 rounded-xl border border-slate-200/80">
+              <span className="text-xs font-semibold text-ink-soft block mb-2">
                 Responsible Engineers
               </span>
               <div className="space-y-1.5 text-xs">
                 {selectedItem.responsiblePersons?.length ? (
                   selectedItem.responsiblePersons.map((rp, idx) => (
-                    <div key={idx} className="flex justify-between text-slate-300">
-                      <span className="text-slate-400">{rp.department}:</span>
-                      <span className="font-medium text-white">{rp.name}</span>
+                    <div key={idx} className="flex justify-between text-ink-soft">
+                      <span className="text-ink-muted">{rp.department}:</span>
+                      <span className="font-medium text-ink">{rp.name}</span>
                     </div>
                   ))
                 ) : (
-                  <p className="text-slate-400 text-[11px]">No engineer explicitly assigned</p>
+                  <p className="text-ink-muted text-[11px]">No engineer explicitly assigned</p>
                 )}
               </div>
             </div>
           </div>
 
           {/* Action Link to Full Details Page */}
-          <div className="pt-3 border-t border-slate-800">
+          <div className="pt-3 border-t border-slate-200/80">
             <Link
               href={`/plant/construction-items/${selectedItem.itemNumber}`}
-              className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-brand-blue hover:bg-blue-600 text-white text-xs font-bold transition-colors shadow-lg shadow-blue-900/30"
+              className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-deep text-white text-xs font-semibold transition-colors shadow-soft "
             >
               Open Complete Equipment Detail →
             </Link>

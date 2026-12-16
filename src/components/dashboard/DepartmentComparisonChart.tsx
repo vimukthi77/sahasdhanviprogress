@@ -30,13 +30,13 @@ export function DepartmentComparisonChart({ data }: DepartmentComparisonChartPro
   }));
 
   return (
-    <div className="bg-navy-900/90 p-5 rounded-2xl border border-slate-800 shadow-xl">
+    <div className="bg-navy-900/90 p-5 rounded-[22px] border border-white/90 shadow-soft">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h3 className="text-sm font-bold text-white">
+          <h3 className="text-sm font-semibold text-ink">
             Department Progress Comparison (Civil vs Mechanical vs Electrical)
           </h3>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-ink-muted">
             Side-by-side tracking of physical construction vs engineering deliverables
           </p>
         </div>
@@ -49,35 +49,36 @@ export function DepartmentComparisonChart({ data }: DepartmentComparisonChartPro
             margin={{ top: 20, right: 30, left: -10, bottom: 5 }}
             barGap={8}
           >
-            <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-            <XAxis dataKey="name" stroke="#94a3b8" fontSize={12} tickLine={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke="#e3e7e5" vertical={false} />
+            <XAxis dataKey="name" stroke="#8a9396" axisLine={false} fontSize={12} tickLine={false} />
             <YAxis
-              stroke="#94a3b8"
+              stroke="#8a9396" axisLine={false}
               fontSize={12}
               tickLine={false}
               domain={[0, 100]}
               tickFormatter={(v) => `${v}%`}
             />
             <Tooltip
+              cursor={{ fill: "rgba(75,129,141,0.06)" }}
               contentStyle={{
-                backgroundColor: "#0b1329",
-                borderColor: "#334155",
+                backgroundColor: "rgba(255,255,255,0.95)",
+                borderColor: "#e3e7e5", boxShadow: "0 10px 30px -10px rgba(28,34,38,0.2)",
                 borderRadius: "0.75rem",
-                color: "#fff",
+                color: "#1c2226",
                 fontSize: "12px",
               }}
               formatter={(val: any) => [`${Number(val).toFixed(1)}%`, ""]}
             />
-            <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "10px" }} />
+            <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: "12px", paddingTop: "10px", color: "#6b7479" }} />
             <Bar
               dataKey="Construction Progress (%)"
-              fill="#0284c7"
+              fill="#4b818d"
               radius={[6, 6, 0, 0]}
               maxBarSize={48}
             />
             <Bar
               dataKey="Deliverables Progress (%)"
-              fill="#10b981"
+              fill="#a9cbd2"
               radius={[6, 6, 0, 0]}
               maxBarSize={48}
             />

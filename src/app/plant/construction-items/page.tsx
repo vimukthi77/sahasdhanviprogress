@@ -54,12 +54,12 @@ export default function ConstructionItemsPage() {
       {/* Page Title & Navigation */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-cyan-400 text-xs font-bold uppercase tracking-wider mb-1">
+          <div className="flex items-center gap-2 text-cyan-600 text-xs font-semibold uppercase tracking-wider mb-1">
             <HardHat className="w-4 h-4" />
             Module A – Equipment Registry
           </div>
-          <h1 className="text-2xl font-black text-white">71 Plant Equipment & Structures</h1>
-          <p className="text-xs text-slate-400 mt-1">
+          <h1 className="text-2xl font-semibold text-ink">71 Plant Equipment & Structures</h1>
+          <p className="text-xs text-ink-muted mt-1">
             Master registry of all physical packages with Civil, Mechanical, and Electrical weighted completion tracking.
           </p>
         </div>
@@ -67,31 +67,31 @@ export default function ConstructionItemsPage() {
         <div className="flex items-center gap-3">
           <Link
             href="/plant/plot-plan"
-            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200 border border-slate-700 text-xs font-semibold"
+            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-ink-soft border border-slate-200 text-xs font-semibold"
           >
-            <MapPin className="w-3.5 h-3.5 text-cyan-400" />
+            <MapPin className="w-3.5 h-3.5 text-cyan-600" />
             Plot Plan View
           </Link>
           <Link
             href="/plant/3d-view"
-            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200 border border-slate-700 text-xs font-semibold"
+            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-ink-soft border border-slate-200 text-xs font-semibold"
           >
-            <Box className="w-3.5 h-3.5 text-cyan-400" />
+            <Box className="w-3.5 h-3.5 text-cyan-600" />
             3D View
           </Link>
         </div>
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-navy-900/90 p-4 rounded-2xl border border-slate-800 shadow-xl flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="bg-navy-900/90 p-4 rounded-[22px] border border-white/90 shadow-soft flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="relative w-full md:w-80">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-ink-muted absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             placeholder="Search by Item # or Name..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 bg-navy-950 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500"
+            className="w-full pl-9 pr-4 py-2 bg-navy-950 border border-slate-200 rounded-xl text-xs text-ink placeholder-slate-400 focus:outline-none focus:border-cyan-500"
           />
         </div>
 
@@ -99,7 +99,7 @@ export default function ConstructionItemsPage() {
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="bg-navy-950 border border-slate-700 text-slate-300 text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-cyan-500"
+            className="bg-navy-950 border border-slate-200 text-ink-soft text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-cyan-500"
           >
             {categories.map((c) => (
               <option key={c} value={c}>
@@ -111,7 +111,7 @@ export default function ConstructionItemsPage() {
           <select
             value={selectedStatus}
             onChange={(e) => setSelectedStatus(e.target.value)}
-            className="bg-navy-950 border border-slate-700 text-slate-300 text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-cyan-500"
+            className="bg-navy-950 border border-slate-200 text-ink-soft text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-cyan-500"
           >
             <option value="All">All Statuses</option>
             <option value="Completed">Completed</option>
@@ -123,11 +123,11 @@ export default function ConstructionItemsPage() {
       </div>
 
       {/* Equipment Table */}
-      <div className="bg-navy-900/90 rounded-2xl border border-slate-800 shadow-xl overflow-hidden">
+      <div className="bg-navy-900/90 rounded-[22px] border border-white/90 shadow-soft overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-slate-800 text-slate-400 font-semibold uppercase tracking-wider text-[10px] bg-navy-950/60">
+              <tr className="border-b border-slate-200/80 text-ink-muted font-semibold uppercase tracking-wider text-[10px] bg-navy-950/60">
                 <th className="py-3 px-4">Item #</th>
                 <th className="py-3 px-4">Equipment Description</th>
                 <th className="py-3 px-4">Category</th>
@@ -141,55 +141,55 @@ export default function ConstructionItemsPage() {
                 <th className="py-3 px-4 text-center">Details</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60">
+            <tbody className="divide-y divide-slate-200/60">
               {loading ? (
                 <tr>
-                  <td colSpan={11} className="py-8 text-center text-slate-400">
+                  <td colSpan={11} className="py-8 text-center text-ink-muted">
                     Loading 71 items from MongoDB...
                   </td>
                 </tr>
               ) : items.length === 0 ? (
                 <tr>
-                  <td colSpan={11} className="py-8 text-center text-slate-400">
+                  <td colSpan={11} className="py-8 text-center text-ink-muted">
                     No matching equipment items found.
                   </td>
                 </tr>
               ) : (
                 items.map((it) => (
                   <tr key={it.itemNumber} className="hover:bg-navy-800/50 transition-colors">
-                    <td className="py-3.5 px-4 font-mono font-bold text-cyan-400">
+                    <td className="py-3.5 px-4 font-mono font-semibold text-cyan-600">
                       #{it.itemNumberFormatted}
                     </td>
                     <td className="py-3.5 px-4">
-                      <div className="font-bold text-white text-sm">{it.name}</div>
-                      <div className="text-[11px] text-slate-400 truncate max-w-xs">
+                      <div className="font-semibold text-ink text-sm">{it.name}</div>
+                      <div className="text-[11px] text-ink-muted truncate max-w-xs">
                         {it.description}
                       </div>
                     </td>
-                    <td className="py-3.5 px-4 text-slate-300">{it.category}</td>
-                    <td className="py-3.5 px-4 text-center font-mono text-slate-300">
+                    <td className="py-3.5 px-4 text-ink-soft">{it.category}</td>
+                    <td className="py-3.5 px-4 text-center font-mono text-ink-soft">
                       {it.quantity}
                     </td>
-                    <td className="py-3.5 px-4 text-slate-400 text-[11px]">
+                    <td className="py-3.5 px-4 text-ink-muted text-[11px]">
                       {it.capacity && <div>Vol: {it.capacity}</div>}
                       {it.diameter && <div>Dia: {it.diameter}</div>}
                       {it.height && <div>Ht: {it.height}</div>}
-                      {!it.capacity && !it.diameter && !it.height && <span className="text-slate-500">—</span>}
+                      {!it.capacity && !it.diameter && !it.height && <span className="text-ink-muted">—</span>}
                     </td>
-                    <td className="py-3.5 px-4 text-right font-mono text-amber-400 font-semibold">
+                    <td className="py-3.5 px-4 text-right font-mono text-amber-600 font-semibold">
                       {formatPercent(it.civilProgress)}
                     </td>
-                    <td className="py-3.5 px-4 text-right font-mono text-cyan-400 font-semibold">
+                    <td className="py-3.5 px-4 text-right font-mono text-cyan-600 font-semibold">
                       {formatPercent(it.mechanicalProgress)}
                     </td>
-                    <td className="py-3.5 px-4 text-right font-mono text-purple-400 font-semibold">
+                    <td className="py-3.5 px-4 text-right font-mono text-purple-600 font-semibold">
                       {formatPercent(it.electricalProgress)}
                     </td>
                     <td className="py-3.5 px-4 text-right">
-                      <div className="font-mono font-bold text-white text-sm">
+                      <div className="font-mono font-semibold text-ink text-sm">
                         {formatPercent(it.overallProgress)}
                       </div>
-                      <div className="w-16 bg-slate-800 h-1 rounded-full overflow-hidden ml-auto mt-1">
+                      <div className="w-16 bg-slate-200 h-1 rounded-full overflow-hidden ml-auto mt-1">
                         <div
                           className="bg-cyan-400 h-full rounded-full"
                           style={{ width: `${it.overallProgress}%` }}
@@ -208,7 +208,7 @@ export default function ConstructionItemsPage() {
                     <td className="py-3.5 px-4 text-center">
                       <Link
                         href={`/plant/construction-items/${it.itemNumber}`}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-navy-800 hover:bg-navy-700 text-brand-glow hover:text-white border border-slate-700 transition-colors font-medium text-[11px]"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-navy-800 hover:bg-navy-700 text-brand-glow hover:text-ink border border-slate-200 transition-colors font-medium text-[11px]"
                       >
                         View <ArrowRight className="w-3 h-3" />
                       </Link>

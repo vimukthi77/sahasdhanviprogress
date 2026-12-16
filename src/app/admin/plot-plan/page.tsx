@@ -72,12 +72,12 @@ export default function PlotPlanCalibrationPage() {
     <div className="space-y-6 max-w-7xl mx-auto pb-12">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-amber-400 text-xs font-bold uppercase tracking-wider mb-1">
+          <div className="flex items-center gap-2 text-amber-600 text-xs font-semibold uppercase tracking-wider mb-1">
             <Move className="w-4 h-4" />
             Admin Calibration Workspace
           </div>
-          <h1 className="text-2xl font-black text-white">Interactive Plot Plan Coordinate Calibration</h1>
-          <p className="text-xs text-slate-400 mt-1">
+          <h1 className="text-2xl font-semibold text-ink">Interactive Plot Plan Coordinate Calibration</h1>
+          <p className="text-xs text-ink-muted mt-1">
             Select any equipment item from the bottom strip, then click directly on the plot plan drawing to reposition its coordinate pin. Click &apos;Save Coordinates&apos; to persist.
           </p>
         </div>
@@ -85,7 +85,7 @@ export default function PlotPlanCalibrationPage() {
         <div className="flex items-center gap-3">
           <Link
             href="/plant/plot-plan"
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200 border border-slate-700 text-xs font-semibold"
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-ink-soft border border-slate-200 text-xs font-semibold"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Standard View
@@ -93,10 +93,10 @@ export default function PlotPlanCalibrationPage() {
           <button
             onClick={handleSaveCalibration}
             disabled={!hasChanges}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
               hasChanges
-                ? "bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-900/40 animate-pulse"
-                : "bg-slate-800 text-slate-500 cursor-not-allowed"
+                ? "bg-emerald-600 hover:bg-emerald-500 text-white shadow-soft animate-pulse"
+                : "bg-slate-200 text-ink-muted cursor-not-allowed"
             }`}
           >
             <Save className="w-4 h-4" />
@@ -106,14 +106,14 @@ export default function PlotPlanCalibrationPage() {
       </div>
 
       {saveMessage && (
-        <div className="p-3 bg-emerald-950/40 border border-emerald-500/40 rounded-xl text-emerald-300 text-xs font-semibold flex items-center gap-2 animate-in fade-in">
-          <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+        <div className="p-3 bg-emerald-50 border border-emerald-500/40 rounded-xl text-emerald-700 text-xs font-semibold flex items-center gap-2 animate-in fade-in">
+          <CheckCircle2 className="w-4 h-4 text-emerald-600" />
           {saveMessage}
         </div>
       )}
 
       {loading ? (
-        <div className="h-[600px] flex items-center justify-center text-slate-400 text-sm">
+        <div className="h-[600px] flex items-center justify-center text-ink-muted text-sm">
           Loading calibration workspace...
         </div>
       ) : (

@@ -32,12 +32,12 @@ export default function PlotPlanPage() {
     <div className="space-y-6 max-w-7xl mx-auto pb-12">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-cyan-400 text-xs font-bold uppercase tracking-wider mb-1">
+          <div className="flex items-center gap-2 text-cyan-600 text-xs font-semibold uppercase tracking-wider mb-1">
             <HardHat className="w-4 h-4" />
             Module A – Site Mapping
           </div>
-          <h1 className="text-2xl font-black text-white">Power Plant Interactive Plot Plan</h1>
-          <p className="text-xs text-slate-400 mt-1">
+          <h1 className="text-2xl font-semibold text-ink">Power Plant Interactive Plot Plan</h1>
+          <p className="text-xs text-ink-muted mt-1">
             Visual tracking of all 71 numbered equipment packages over the original engineering plot plan drawing.
           </p>
         </div>
@@ -45,14 +45,14 @@ export default function PlotPlanPage() {
         <div className="flex items-center gap-3">
           <Link
             href="/plant/3d-view"
-            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200 border border-slate-700 text-xs font-semibold"
+            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-ink-soft border border-slate-200 text-xs font-semibold"
           >
-            <Box className="w-3.5 h-3.5 text-cyan-400" />
+            <Box className="w-3.5 h-3.5 text-cyan-600" />
             Switch to 3D View
           </Link>
           <Link
             href="/admin/plot-plan"
-            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brand-blue hover:bg-blue-600 text-white text-xs font-semibold shadow-md"
+            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brand-blue hover:bg-brand-deep text-white text-xs font-semibold shadow-md"
           >
             Calibrate Coordinates
           </Link>
@@ -60,7 +60,7 @@ export default function PlotPlanPage() {
       </div>
 
       {loading ? (
-        <div className="h-[600px] flex items-center justify-center text-slate-400 text-sm">
+        <div className="h-[600px] flex items-center justify-center text-ink-muted text-sm">
           Loading plot plan items...
         </div>
       ) : (

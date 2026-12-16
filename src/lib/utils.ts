@@ -31,20 +31,20 @@ export function getStatusColor(status: string) {
     case "approved":
     case "issued for construction":
     case "ifc":
-      return "bg-emerald-500/15 text-emerald-400 border-emerald-500/30";
+      return "bg-emerald-500/15 text-emerald-600 border-emerald-500/30";
     case "in progress":
     case "in preparation":
     case "under review":
     case "submitted":
-      return "bg-blue-500/15 text-blue-400 border-blue-500/30";
+      return "bg-blue-500/15 text-blue-600 border-blue-500/30";
     case "delayed":
     case "attention required":
     case "revision required":
     case "overdue":
     case "rejected":
-      return "bg-red-500/15 text-red-400 border-red-500/30";
+      return "bg-red-500/15 text-red-600 border-red-500/30";
     case "not started":
     default:
-      return "bg-slate-500/15 text-slate-400 border-slate-500/30";
+      return "bg-slate-500/15 text-ink-muted border-slate-300/30";
   }
 }

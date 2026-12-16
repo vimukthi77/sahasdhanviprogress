@@ -94,12 +94,12 @@ export default function ReportsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-cyan-400 text-xs font-bold uppercase tracking-wider mb-1">
+          <div className="flex items-center gap-2 text-cyan-600 text-xs font-semibold uppercase tracking-wider mb-1">
             <FileCheck2 className="w-4 h-4" />
             Executive Governance & Audit
           </div>
-          <h1 className="text-2xl font-black text-white">Project Reports & Export Center</h1>
-          <p className="text-xs text-slate-400 mt-1">
+          <h1 className="text-2xl font-semibold text-ink">Project Reports & Export Center</h1>
+          <p className="text-xs text-ink-muted mt-1">
             Generate formal EPC progress summaries, Excel registers, and printable audit reports for client and lenders.
           </p>
         </div>
@@ -108,16 +108,16 @@ export default function ReportsPage() {
           <button
             onClick={handleExportExcel}
             disabled={isExporting}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-lg shadow-emerald-900/30 transition-all"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-soft transition-all"
           >
             <Download className="w-4 h-4" />
             {isExporting ? "Exporting..." : "Export Excel (.xlsx)"}
           </button>
           <button
             onClick={handlePrint}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200 border border-slate-700 text-xs font-semibold"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-ink-soft border border-slate-200 text-xs font-semibold"
           >
-            <Printer className="w-4 h-4 text-cyan-400" />
+            <Printer className="w-4 h-4 text-cyan-600" />
             Print / PDF Export
           </button>
         </div>
@@ -139,14 +139,14 @@ export default function ReportsPage() {
             <button
               key={rep.id}
               onClick={() => setReportType(rep.id as any)}
-              className={`p-3.5 rounded-2xl border text-left flex flex-col justify-between transition-all ${
+              className={`p-3.5 rounded-[22px] border text-left flex flex-col justify-between transition-all ${
                 isActive
-                  ? "bg-navy-800 border-cyan-400/80 shadow-lg shadow-cyan-950/50"
-                  : "bg-navy-900/90 border-slate-800 hover:border-slate-700 text-slate-400"
+                  ? "bg-navy-800 border-cyan-400/80 shadow-soft "
+                  : "bg-navy-900/90 border-white/90 hover:border-white/90 text-ink-muted"
               }`}
             >
-              <Icon className={`w-5 h-5 mb-2 ${isActive ? "text-cyan-400" : "text-slate-500"}`} />
-              <span className={`text-xs font-bold leading-snug ${isActive ? "text-white" : "text-slate-300"}`}>
+              <Icon className={`w-5 h-5 mb-2 ${isActive ? "text-cyan-600" : "text-ink-muted"}`} />
+              <span className={`text-xs font-semibold leading-snug ${isActive ? "text-ink" : "text-ink-soft"}`}>
                 {rep.label}
               </span>
             </button>
@@ -155,9 +155,9 @@ export default function ReportsPage() {
       </div>
 
       {/* Printable Report Document Card (Official Presentation Styling) */}
-      <div className="bg-white text-slate-900 p-8 sm:p-12 rounded-3xl shadow-2xl space-y-8 border border-slate-200 print:p-0 print:border-none print:shadow-none">
+      <div className="bg-white text-slate-900 p-8 sm:p-12 rounded-3xl shadow-float space-y-8 border border-slate-200 print:p-0 print:border-none print:shadow-none">
         {/* Report Official Letterhead */}
-        <div className="flex items-center justify-between pb-6 border-b-2 border-slate-800">
+        <div className="flex items-center justify-between pb-6 border-b-2 border-slate-200/80">
           <div className="flex items-center gap-4">
             <div className="relative w-14 h-14 bg-white rounded-lg p-1">
               <Image
@@ -169,35 +169,35 @@ export default function ReportsPage() {
               />
             </div>
             <div>
-              <h2 className="text-xl font-black text-slate-900 uppercase tracking-tight">
+              <h2 className="text-xl font-semibold text-slate-900 uppercase tracking-tight">
                 Lakdhanavi Limited
               </h2>
-              <p className="text-xs text-slate-600 font-semibold uppercase tracking-wider">
+              <p className="text-xs text-ink-faint font-semibold uppercase tracking-wider">
                 Power Plant Construction & Engineering Project Management
               </p>
             </div>
           </div>
 
           <div className="text-right">
-            <span className="text-xs text-slate-500 block">Reporting Date:</span>
-            <span className="text-sm font-bold text-slate-900 font-mono">{today}</span>
-            <span className="text-[10px] text-slate-500 block mt-0.5">Project Ref: LAK-350MW-CCPP</span>
+            <span className="text-xs text-ink-muted block">Reporting Date:</span>
+            <span className="text-sm font-semibold text-slate-900 font-mono">{today}</span>
+            <span className="text-[10px] text-ink-muted block mt-0.5">Project Ref: LAK-350MW-CCPP</span>
           </div>
         </div>
 
         {/* Report Title & Metadata */}
         <div className="space-y-1">
-          <span className="text-xs font-bold uppercase tracking-wider text-blue-700">
+          <span className="text-xs font-semibold uppercase tracking-wider text-blue-700">
             Official Progress Status Report
           </span>
-          <h3 className="text-2xl font-extrabold text-slate-900">
+          <h3 className="text-2xl font-semibold text-slate-900">
             {reportType === "overall"
               ? "Comprehensive Construction & Deliverables Monthly Progress Status"
               : reportType === "deliverables"
               ? "Engineering Master Deliverables & DTS Revision Status"
               : `${reportType.toUpperCase()} Department Scope Progress Summary`}
           </h3>
-          <p className="text-xs text-slate-600">
+          <p className="text-xs text-ink-faint">
             Prepared for EPC Steering Committee, Plant Management, and Project Stakeholders.
           </p>
         </div>
@@ -205,20 +205,20 @@ export default function ReportsPage() {
         {/* Key Highlights Table */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <span className="text-xs text-slate-500 font-semibold block">Total Plant Items</span>
-            <span className="text-2xl font-black text-slate-900 font-mono mt-1 block">71 Packages</span>
+            <span className="text-xs text-ink-muted font-semibold block">Total Plant Items</span>
+            <span className="text-2xl font-medium text-slate-900 tabular-nums mt-1 block">71 Packages</span>
           </div>
           <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <span className="text-xs text-slate-500 font-semibold block">Civil Progress Weight</span>
-            <span className="text-2xl font-black text-amber-600 font-mono mt-1 block">35% Allocation</span>
+            <span className="text-xs text-ink-muted font-semibold block">Civil Progress Weight</span>
+            <span className="text-2xl font-medium text-amber-600 tabular-nums mt-1 block">35% Allocation</span>
           </div>
           <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <span className="text-xs text-slate-500 font-semibold block">Mechanical Weight</span>
-            <span className="text-2xl font-black text-blue-600 font-mono mt-1 block">40% Allocation</span>
+            <span className="text-xs text-ink-muted font-semibold block">Mechanical Weight</span>
+            <span className="text-2xl font-medium text-blue-600 tabular-nums mt-1 block">40% Allocation</span>
           </div>
           <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <span className="text-xs text-slate-500 font-semibold block">Electrical Weight</span>
-            <span className="text-2xl font-black text-purple-600 font-mono mt-1 block">25% Allocation</span>
+            <span className="text-xs text-ink-muted font-semibold block">Electrical Weight</span>
+            <span className="text-2xl font-medium text-purple-600 tabular-nums mt-1 block">25% Allocation</span>
           </div>
         </div>
 
@@ -226,18 +226,18 @@ export default function ReportsPage() {
         <div className="pt-12 border-t border-slate-200 grid grid-cols-3 gap-8 text-center text-xs">
           <div>
             <div className="border-b border-slate-400 pb-8 mb-2"></div>
-            <strong className="text-slate-900 block font-bold">Eng. Jayasuriya Shehan</strong>
-            <span className="text-slate-500 text-[11px]">Project Director & Manager</span>
+            <strong className="text-slate-900 block font-semibold">Eng. Jayasuriya Shehan</strong>
+            <span className="text-ink-muted text-[11px]">Project Director & Manager</span>
           </div>
           <div>
             <div className="border-b border-slate-400 pb-8 mb-2"></div>
-            <strong className="text-slate-900 block font-bold">Eng. Nimal Fernando</strong>
-            <span className="text-slate-500 text-[11px]">Chief Plant Manager</span>
+            <strong className="text-slate-900 block font-semibold">Eng. Nimal Fernando</strong>
+            <span className="text-ink-muted text-[11px]">Chief Plant Manager</span>
           </div>
           <div>
             <div className="border-b border-slate-400 pb-8 mb-2"></div>
-            <strong className="text-slate-900 block font-bold">Eng. Samantha Perera</strong>
-            <span className="text-slate-500 text-[11px]">Lead Department Representative</span>
+            <strong className="text-slate-900 block font-semibold">Eng. Samantha Perera</strong>
+            <span className="text-ink-muted text-[11px]">Lead Department Representative</span>
           </div>
         </div>
       </div>

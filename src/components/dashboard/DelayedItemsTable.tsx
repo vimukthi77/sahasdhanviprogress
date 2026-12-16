@@ -22,12 +22,12 @@ interface DelayedItemsTableProps {
 export function DelayedItemsTable({ items }: DelayedItemsTableProps) {
   if (!items || items.length === 0) {
     return (
-      <div className="bg-navy-900/90 p-5 rounded-2xl border border-slate-800 shadow-xl">
-        <h3 className="text-sm font-bold text-white flex items-center gap-2 mb-2">
-          <AlertTriangle className="w-4 h-4 text-emerald-400" />
+      <div className="bg-navy-900/90 p-5 rounded-[22px] border border-white/90 shadow-soft">
+        <h3 className="text-sm font-semibold text-ink flex items-center gap-2 mb-2">
+          <AlertTriangle className="w-4 h-4 text-emerald-600" />
           Critical Delays & Attention Milestones
         </h3>
-        <p className="text-xs text-slate-400 py-6 text-center">
+        <p className="text-xs text-ink-muted py-6 text-center">
           No critical delayed items detected. All construction packages progressing on schedule.
         </p>
       </div>
@@ -35,14 +35,14 @@ export function DelayedItemsTable({ items }: DelayedItemsTableProps) {
   }
 
   return (
-    <div className="bg-navy-900/90 p-5 rounded-2xl border border-slate-800 shadow-xl">
+    <div className="bg-navy-900/90 p-5 rounded-[22px] border border-white/90 shadow-soft">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h3 className="text-sm font-bold text-white flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 text-red-400" />
+          <h3 className="text-sm font-semibold text-ink flex items-center gap-2">
+            <AlertTriangle className="w-4 h-4 text-red-600" />
             Critical Delayed Equipment & Areas ({items.length})
           </h3>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-ink-muted">
             Items requiring immediate executive review or contractor acceleration
           </p>
         </div>
@@ -51,7 +51,7 @@ export function DelayedItemsTable({ items }: DelayedItemsTableProps) {
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs">
           <thead>
-            <tr className="border-b border-slate-800 text-slate-400 font-semibold uppercase tracking-wider text-[10px]">
+            <tr className="border-b border-slate-200/80 text-ink-muted font-semibold uppercase tracking-wider text-[10px]">
               <th className="py-2.5 px-3">Item #</th>
               <th className="py-2.5 px-3">Equipment Name</th>
               <th className="py-2.5 px-3">Category</th>
@@ -63,27 +63,27 @@ export function DelayedItemsTable({ items }: DelayedItemsTableProps) {
               <th className="py-2.5 px-3 text-center">Action</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-800/60">
+          <tbody className="divide-y divide-slate-200/60">
             {items.map((it) => (
               <tr key={it.itemNumber} className="hover:bg-navy-800/50 transition-colors">
-                <td className="py-3 px-3 font-mono font-bold text-red-400">
+                <td className="py-3 px-3 font-mono font-semibold text-red-600">
                   #{it.itemNumberFormatted}
                 </td>
-                <td className="py-3 px-3 font-medium text-white">{it.name}</td>
-                <td className="py-3 px-3 text-slate-400">{it.category}</td>
-                <td className="py-3 px-3 text-right font-mono text-amber-400">
+                <td className="py-3 px-3 font-medium text-ink">{it.name}</td>
+                <td className="py-3 px-3 text-ink-muted">{it.category}</td>
+                <td className="py-3 px-3 text-right font-mono text-amber-600">
                   {formatPercent(it.civilProgress)}
                 </td>
-                <td className="py-3 px-3 text-right font-mono text-cyan-400">
+                <td className="py-3 px-3 text-right font-mono text-cyan-600">
                   {formatPercent(it.mechanicalProgress)}
                 </td>
-                <td className="py-3 px-3 text-right font-mono text-purple-400">
+                <td className="py-3 px-3 text-right font-mono text-purple-600">
                   {formatPercent(it.electricalProgress)}
                 </td>
-                <td className="py-3 px-3 text-right font-mono font-bold text-white">
+                <td className="py-3 px-3 text-right font-mono font-semibold text-ink">
                   {formatPercent(it.overallProgress)}
                 </td>
-                <td className="py-3 px-3 text-red-300/80 max-w-xs truncate">{it.remarks}</td>
+                <td className="py-3 px-3 text-red-700 max-w-xs truncate">{it.remarks}</td>
                 <td className="py-3 px-3 text-center">
                   <Link
                     href={`/plant/construction-items/${it.itemNumber}`}

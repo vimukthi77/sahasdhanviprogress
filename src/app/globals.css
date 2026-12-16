@@ -3,37 +3,138 @@
 @tailwind utilities;
 
 :root {
-  --background: 11 19 41;
-  --foreground: 248 250 252;
+  --ink: 28 34 38;
+  --canvas: 233 236 234;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  color: rgb(var(--foreground));
-  background-color: #060a17;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  color: rgb(var(--ink));
+  background-color: rgb(var(--canvas));
+  /* Soft studio-light backdrop, like the reference */
+  background-image:
+    radial-gradient(1200px 700px at 55% 18%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(900px 600px at 10% 90%, rgba(214, 226, 222, 0.6), rgba(214, 226, 222, 0) 70%),
+    linear-gradient(180deg, #eef1ef 0%, #e6e9e7 100%);
+  background-attachment: fixed;
 }
 
-/* Custom sleek industrial scrollbar */
-.custom-scrollbar::-webkit-scrollbar {
+@layer base {
+  ::selection {
+    background: rgba(75, 129, 141, 0.22);
+  }
+
+  /* Calm, visible keyboard focus everywhere */
+  :focus-visible {
+    outline: 2px solid rgba(47, 92, 103, 0.55);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+
+  input,
+  select,
+  textarea {
+    color: #1c2226;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #9aa3a7;
+  }
+
+  select option {
+    background: #ffffff;
+    color: #1c2226;
+  }
+
+  table th {
+    font-weight: 600;
+  }
+}
+
+@layer components {
+  /* Frosted glass card – the core surface of the UI */
+  .glass {
+    @apply bg-white/70 border border-white/80 shadow-soft backdrop-blur-xl;
+  }
+
+  .glass-strong {
+    @apply bg-white/85 border border-white shadow-float backdrop-blur-xl;
+  }
+
+  .card-title {
+    @apply text-[15px] font-semibold text-ink tracking-tight;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-[0.12em] text-ink-muted;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium;
+  }
+
+  .icon-btn {
+    @apply inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-200/80 bg-white/70 text-ink-muted transition hover:bg-white hover:text-ink;
+  }
+}
+
+/* Translucent card surfaces get the frosted blur automatically */
+.bg-navy-900\/90,
+.bg-navy-900\/95,
+.bg-navy-900\/60 {
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+/* Light, slim scrollbar */
+.custom-scrollbar::-webkit-scrollbar,
+main::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.6);
-  border-radius: 4px;
+.custom-scrollbar::-webkit-scrollbar-track,
+main::-webkit-scrollbar-track {
+  background: transparent;
 }
 
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(51, 65, 85, 0.8);
-  border-radius: 4px;
+.custom-scrollbar::-webkit-scrollbar-thumb,
+main::-webkit-scrollbar-thumb {
+  background: rgba(28, 34, 38, 0.15);
+  border-radius: 999px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 116, 139, 1);
+  background: rgba(28, 34, 38, 0.28);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+/* Range sliders */
+input[type="range"] {
+  accent-color: #4b818d;
 }
 
 /* Three.js canvas pointer */
 canvas {
   touch-action: none;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  header[data-app-nav] {
+    display: none !important;
+  }
 }

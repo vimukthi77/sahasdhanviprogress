@@ -620,11 +620,11 @@ export function Plant3DViewer({
   };
 
   return (
-    <div className="relative w-full h-[760px] bg-navy-950 rounded-3xl border border-slate-800 overflow-hidden shadow-2xl flex flex-col select-none">
+    <div className="relative w-full h-[760px] bg-navy-950 rounded-3xl border border-slate-200/80 overflow-hidden shadow-float flex flex-col select-none">
       {/* Top Floating Controls Strip */}
       <div className="absolute top-4 left-4 right-4 z-20 flex flex-wrap items-center justify-between gap-3 pointer-events-none">
-        <div className="flex items-center gap-2 bg-navy-900/90 p-2 rounded-2xl border border-slate-700/80 backdrop-blur-md shadow-2xl pointer-events-auto">
-          <span className="text-xs font-bold text-white px-2 flex items-center gap-2">
+        <div className="flex items-center gap-2 bg-navy-900/90 p-2 rounded-[22px] border border-white/90 backdrop-blur-md shadow-float pointer-events-auto">
+          <span className="text-xs font-semibold text-ink px-2 flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse" />
             Sahasdhanvi 350 MW CCPP Digital Twin
           </span>
@@ -635,17 +635,17 @@ export function Plant3DViewer({
               setIsPlaying(false);
               setBuildProgress(29.2); // Current MongoDB overall project progress
             }}
-            className="px-3 py-1 rounded-xl bg-blue-600/30 hover:bg-blue-600/50 text-cyan-300 border border-blue-500/40 text-xs font-semibold"
+            className="px-3 py-1 rounded-xl bg-blue-600/30 hover:bg-blue-600/50 text-cyan-700 border border-blue-500/40 text-xs font-semibold"
           >
             Sync with Live Project (29.2%)
           </button>
         </div>
 
         {/* View Camera Mode Presets */}
-        <div className="flex items-center gap-2 bg-navy-900/90 p-1.5 rounded-2xl border border-slate-700/80 backdrop-blur-md shadow-2xl pointer-events-auto text-xs">
+        <div className="flex items-center gap-2 bg-navy-900/90 p-1.5 rounded-[22px] border border-white/90 backdrop-blur-md shadow-float pointer-events-auto text-xs">
           <button
             onClick={() => setBuildProgress(100)}
-            className="px-2.5 py-1 rounded-lg text-slate-300 hover:text-white"
+            className="px-2.5 py-1 rounded-lg text-ink-soft hover:text-ink"
           >
             Completed Plant
           </button>
@@ -654,7 +654,7 @@ export function Plant3DViewer({
               setBuildProgress(0);
               setIsPlaying(true);
             }}
-            className="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold flex items-center gap-1.5 shadow-md shadow-emerald-900/30"
+            className="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold flex items-center gap-1.5 shadow-md "
           >
             <Play className="w-3.5 h-3.5" /> Replay Build
           </button>
@@ -667,7 +667,8 @@ export function Plant3DViewer({
         shadows
         className="w-full h-full cursor-grab active:cursor-grabbing"
       >
-        <fog attach="fog" args={["#0c192c", 60, 200]} />
+        <color attach="background" args={["#e9ecea"]} />
+        <fog attach="fog" args={["#e9ecea", 80, 220]} />
         <ambientLight intensity={0.7} />
         {/* Warm Golden Hour Sun Light (matching the uploaded image) */}
         <directionalLight
@@ -699,35 +700,35 @@ export function Plant3DViewer({
       </Canvas>
 
       {/* BOTTOM CONSTRUCTION BUILD ANIMATION CONTROLLER */}
-      <div className="absolute bottom-4 left-4 right-4 z-20 bg-navy-900/95 p-4 rounded-2xl border border-slate-700/80 backdrop-blur-md shadow-2xl space-y-3">
+      <div className="absolute bottom-4 left-4 right-4 z-20 bg-navy-900/95 p-4 rounded-[22px] border border-white/90 backdrop-blur-md shadow-float space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setIsPlaying(!isPlaying)}
-              className="w-9 h-9 rounded-xl bg-brand-blue hover:bg-blue-600 text-white flex items-center justify-center shadow-lg shadow-blue-900/40 transition-transform active:scale-95"
+              className="w-9 h-9 rounded-xl bg-brand-blue hover:bg-brand-deep text-white flex items-center justify-center shadow-soft transition-transform active:scale-95"
             >
               {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5" />}
             </button>
 
             <div>
-              <span className="text-[10px] font-bold text-cyan-400 uppercase tracking-wider block">
+              <span className="text-[10px] font-semibold text-cyan-600 uppercase tracking-wider block">
                 Ground-to-Build Construction Timeline
               </span>
-              <span className="text-xs font-bold text-white">
+              <span className="text-xs font-semibold text-ink">
                 {getBuildStageLabel(buildProgress)}
               </span>
             </div>
           </div>
 
           <div className="flex items-center gap-3 text-xs font-mono">
-            <div className="flex items-center gap-1 bg-navy-950 px-2.5 py-1 rounded-lg border border-slate-800">
-              <span className="text-slate-400">Progress:</span>
-              <strong className="text-cyan-400 font-bold">{Math.round(buildProgress)}%</strong>
+            <div className="flex items-center gap-1 bg-navy-950 px-2.5 py-1 rounded-lg border border-slate-200/80">
+              <span className="text-ink-muted">Progress:</span>
+              <strong className="text-cyan-600 font-semibold">{Math.round(buildProgress)}%</strong>
             </div>
 
             <button
               onClick={() => setPlaybackSpeed(playbackSpeed === 1 ? 2 : playbackSpeed === 2 ? 4 : 1)}
-              className="px-2.5 py-1 rounded-lg bg-navy-800 hover:bg-navy-700 text-slate-300 border border-slate-700"
+              className="px-2.5 py-1 rounded-lg bg-navy-800 hover:bg-navy-700 text-ink-soft border border-slate-200"
             >
               {playbackSpeed}x Speed
             </button>
@@ -746,10 +747,10 @@ export function Plant3DViewer({
               setIsPlaying(false);
               setBuildProgress(Number(e.target.value));
             }}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-400"
+            className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-cyan-500"
           />
 
-          <div className="flex justify-between text-[10px] text-slate-500 font-mono">
+          <div className="flex justify-between text-[10px] text-ink-muted font-mono">
             <span>0% Site Ground</span>
             <span>25% Foundations</span>
             <span>50% Steel Structures</span>
@@ -761,34 +762,34 @@ export function Plant3DViewer({
 
       {/* Equipment Selection Inspector Drawer */}
       {selectedItem && (
-        <div className="absolute top-16 right-4 bottom-28 w-96 bg-navy-900/95 border border-slate-700 rounded-2xl shadow-2xl p-5 z-30 flex flex-col backdrop-blur-xl animate-in slide-in-from-right-10">
-          <div className="flex items-start justify-between pb-3 border-b border-slate-800">
+        <div className="absolute top-16 right-4 bottom-28 w-96 bg-navy-900/95 border border-white/90 rounded-[22px] shadow-float p-5 z-30 flex flex-col backdrop-blur-xl animate-in slide-in-from-right-10">
+          <div className="flex items-start justify-between pb-3 border-b border-slate-200/80">
             <div>
-              <span className="text-xs font-bold text-cyan-400 uppercase tracking-wider">
+              <span className="text-xs font-semibold text-cyan-600 uppercase tracking-wider">
                 Item #{selectedItem.itemNumberFormatted}
               </span>
-              <h3 className="text-base font-bold text-white leading-tight mt-0.5">
+              <h3 className="text-base font-semibold text-ink leading-tight mt-0.5">
                 {selectedItem.name}
               </h3>
-              <span className="text-xs text-slate-400">{selectedItem.category}</span>
+              <span className="text-xs text-ink-muted">{selectedItem.category}</span>
             </div>
             <button
               onClick={() => setSelectedItemId(null)}
-              className="text-slate-400 hover:text-white text-lg p-1"
+              className="text-ink-muted hover:text-ink text-lg p-1"
             >
               ×
             </button>
           </div>
 
           <div className="flex-1 overflow-y-auto py-4 space-y-4 custom-scrollbar text-xs">
-            <div className="bg-navy-950/80 p-3 rounded-xl border border-slate-800">
+            <div className="bg-navy-950/80 p-3 rounded-xl border border-slate-200/80">
               <div className="flex justify-between items-center mb-1">
-                <span className="text-slate-400">Current Physical Progress</span>
-                <span className="text-white font-mono font-bold text-sm">
+                <span className="text-ink-muted">Current Physical Progress</span>
+                <span className="text-ink font-mono font-semibold text-sm">
                   {formatPercent(selectedItem.overallProgress)}
                 </span>
               </div>
-              <div className="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+              <div className="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
                 <div
                   className="bg-cyan-400 h-full rounded-full"
                   style={{ width: `${selectedItem.overallProgress}%` }}
@@ -797,26 +798,26 @@ export function Plant3DViewer({
             </div>
 
             <div className="space-y-2">
-              <span className="font-semibold text-slate-300">Department Breakdown</span>
-              <div className="bg-navy-950/60 p-2.5 rounded-lg border border-slate-800 flex justify-between">
-                <span className="text-amber-400 font-medium">Civil Foundation:</span>
-                <span className="font-mono text-white">{formatPercent(selectedItem.civilProgress)}</span>
+              <span className="font-semibold text-ink-soft">Department Breakdown</span>
+              <div className="bg-navy-950/60 p-2.5 rounded-lg border border-slate-200/80 flex justify-between">
+                <span className="text-amber-600 font-medium">Civil Foundation:</span>
+                <span className="font-mono text-ink">{formatPercent(selectedItem.civilProgress)}</span>
               </div>
-              <div className="bg-navy-950/60 p-2.5 rounded-lg border border-slate-800 flex justify-between">
-                <span className="text-cyan-400 font-medium">Mechanical Installation:</span>
-                <span className="font-mono text-white">{formatPercent(selectedItem.mechanicalProgress)}</span>
+              <div className="bg-navy-950/60 p-2.5 rounded-lg border border-slate-200/80 flex justify-between">
+                <span className="text-cyan-600 font-medium">Mechanical Installation:</span>
+                <span className="font-mono text-ink">{formatPercent(selectedItem.mechanicalProgress)}</span>
               </div>
-              <div className="bg-navy-950/60 p-2.5 rounded-lg border border-slate-800 flex justify-between">
-                <span className="text-purple-400 font-medium">Electrical & Switchyard:</span>
-                <span className="font-mono text-white">{formatPercent(selectedItem.electricalProgress)}</span>
+              <div className="bg-navy-950/60 p-2.5 rounded-lg border border-slate-200/80 flex justify-between">
+                <span className="text-purple-600 font-medium">Electrical & Switchyard:</span>
+                <span className="font-mono text-ink">{formatPercent(selectedItem.electricalProgress)}</span>
               </div>
             </div>
           </div>
 
-          <div className="pt-3 border-t border-slate-800">
+          <div className="pt-3 border-t border-slate-200/80">
             <Link
               href={`/plant/construction-items/${selectedItem.itemNumber}`}
-              className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-brand-blue hover:bg-blue-600 text-white text-xs font-bold transition-colors"
+              className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-deep text-white text-xs font-semibold transition-colors"
             >
               Open Equipment Management Details →
             </Link>
